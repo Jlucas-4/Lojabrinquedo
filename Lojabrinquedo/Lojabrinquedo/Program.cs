@@ -1,3 +1,6 @@
+using Lojabrinquedo.Repositorio;
+using ProjetoBrinquedos.Repository;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -15,6 +18,11 @@ builder.Services.AddSession(options =>
 
 // REGISTRAR A CONNECTION STRING COMO UM SERVIÇO STRING AQUI
 builder.Services.AddSingleton<string>(builder.Configuration.GetConnectionString("DefaultConnection")!);
+
+// Registrar Repositórios
+builder.Services.AddScoped<ProdutoRepository>();
+builder.Services.AddScoped<PedidoRepository>();
+builder.Services.AddScoped<CarrinhoRepository>();
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
