@@ -1,4 +1,4 @@
-﻿@model List<ProjetoBrinquedos.Models.ItemCarrinho>
+﻿@model List<Lojabrinquedo.Models.ItemCarrinho>
 
 @{
     ViewData["Title"] = "Seu Carrinho";
@@ -24,22 +24,22 @@
             </tr>
         </thead>
         <tbody>
-            @foreach (var item in Model)
+            @foreach (var ItemCarrinho in Model)
             {
                 <tr>
-                    <td>@item.Produto.Nome</td>
-                    <td>R$ @item.Preco.ToString("F2")</td>
+                    <td>@ItemCarrinho.Produto.Nome</td>
+                    <td>R$ @ItemCarrinho.Preco.ToString("F2")</td>
                     <td>
-                        <form asp-controller="Carrinho" asp-action="AlterarQuantidadeItem" method="post" class="d-inline">
-                            <input type="hidden" name="produtoId" value="@item.ProdutoId" />
-                            <input type="number" name="novaQuantidade" value="@item.Quantidade" min="1" style="width: 70px;"
+                        <form asp-controller="Carrinho" asp-action="AlterarQuantidadeItemCarrinho" method="post" class="d-inline">
+                            <input type="hidden" name="produtoId" value="@ItemCarrinho.ProdutoId" />
+                            <input type="number" name="novaQuantidade" value="@ItemCarrinho.Quantidade" min="1" style="width: 70px;"
                                    onchange="this.form.submit()" />
                         </form>
                     </td>
-                    <td>R$ @item.Total.ToString("F2")</td>
+                    <td>R$ @ItemCarrinho.Total.ToString("F2")</td>
                     <td>
                         <form asp-controller="Carrinho" asp-action="RemoveFromCart" method="post" class="d-inline">
-                            <input type="hidden" name="produtoId" value="@item.ProdutoId" />
+                            <input type="hidden" name="produtoId" value="@ItemCarrinho.ProdutoId" />
                             <button type="submit" class="btn btn-danger btn-sm">Remover</button>
                         </form>
                     </td>

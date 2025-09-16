@@ -1,4 +1,4 @@
-﻿@model IEnumerable<ProjetoBrinquedos.Models.Produto>
+﻿@model IEnumerable<Lojabrinquedo.Models.Produto>
 
 @{
     ViewData["Title"] = "Página Inicial";
@@ -9,23 +9,22 @@
 </div>
 
 <div class="row">
-    @foreach (var produto in Model)
-
+    @foreach(var Produto in Model)
     {
         <div class="col-md-4 mb-4">
             <div class="card h-100">
-                <img src="@produto.ImageUrl" class="card-img-top" alt="@produto.Nome" style="height: 200px; object-fit: cover;">
+                <img src="@Produto.ImageUrl" class="card-img-top" alt="@Produto.Nome" style="height: 200px; object-fit: cover;">
                 <div class="card-body">
-                    <h5 class="card-title">@produto.Nome</h5>
-                    <p class="card-text">@produto.Descricao</p>
-                    <p class="card-text"><strong>Preço: R$ @produto.Preco.ToString("F2")</strong></p>
-                    <p class="card-text"><small class="text-muted">Estoque: @produto.Estoque</small></p>
+                    <h5 class="card-title">@Produto.Nome</h5>
+                    <p class="card-text">@Produto.Descricao</p>
+                    <p class="card-text"><strong>Preço: R$ @Produto.Preco.ToString("F2")</strong></p>
+                    <p class="card-text"><small class="text-muted">Estoque: @Produto.Estoque</small></p>
 
                     <form asp-controller="Carrinho" asp-action="AdicionarCarrinho" method="post">
-                        <input type="hidden" name="produtoId" value="@produto.Id" />
+                        <input type="hidden" name="ProdutoId" value="@Produto.Id" />
                         <div class="form-group mb-2">
-                            <label for="quantidade-@produto.Id">Quantidade:</label>
-                            <input type="number" id="quantidade-@produto.Id" name="quantidade" class="form-control" value="1" min="1" max="@produto.Estoque" />
+                            <label for="quantidade-@Produto.Id">Quantidade:</label>
+                            <input type="number" id="quantidade-@Produto.Id" name="quantidade" class="form-control" value="1" min="1" max="@Produto.Estoque" />
                         </div>
                         <button type="submit" class="btn btn-primary">Adicionar ao Carrinho</button>
                     </form>
