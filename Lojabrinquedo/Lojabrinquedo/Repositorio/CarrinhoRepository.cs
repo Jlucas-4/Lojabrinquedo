@@ -1,5 +1,4 @@
 ﻿using Lojabrinquedo.Models;
-using Lojabrinquedo.Repositorio;
 using Newtonsoft.Json;
 
 namespace Lojabrinquedo.Repositorio
