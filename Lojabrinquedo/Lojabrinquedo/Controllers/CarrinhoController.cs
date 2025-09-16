@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Lojabrinquedo.Repositorio;
+using Lojabrinquedo.Models;
 
 namespace Lojabrinquedo.Controllers
 {
