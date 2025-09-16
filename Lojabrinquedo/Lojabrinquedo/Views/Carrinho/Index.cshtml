@@ -30,7 +30,7 @@
                     <td>@ItemCarrinho.Produto.Nome</td>
                     <td>R$ @ItemCarrinho.Preco.ToString("F2")</td>
                     <td>
-                        <form asp-controller="Carrinho" asp-action="AlterarQuantidadeItemCarrinho" method="post" class="d-inline">
+                        <form asp-controller="Carrinho" asp-action="AlterarQuantidadeItem" method="post" class="d-inline">
                             <input type="hidden" name="produtoId" value="@ItemCarrinho.ProdutoId" />
                             <input type="number" name="novaQuantidade" value="@ItemCarrinho.Quantidade" min="1" style="width: 70px;"
                                    onchange="this.form.submit()" />

@@ -1,6 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Lojabrinquedo.Repositorio;
-using Lojabrinquedo.Models;
 
 namespace Lojabrinquedo.Controllers
 {
@@ -66,7 +65,6 @@ namespace Lojabrinquedo.Controllers
         [HttpPost]
         public IActionResult LimparCarrinho()
         {
-            return View();
             _carrinhoRepository.LimparCarrinho(HttpContext.Session);
             return RedirectToAction("Index");
         }

@@ -1,4 +1,5 @@
 create database EcomLoja;
+drop database EcomLoja;
 use EcomLoja;
 
 create table produtos(
