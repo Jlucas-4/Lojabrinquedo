@@ -1,6 +1,6 @@
 ﻿using Lojabrinquedo.Models;
 
-namespace ProjetoBrinquedos.Repository
+namespace Lojabrinquedo.Repositorio
 {
     public class CarrinhoRepository
     {

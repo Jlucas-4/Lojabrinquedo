@@ -2,7 +2,7 @@
 using Lojabrinquedo.Models;
 using Dapper;
 
-namespace ProjetoBrinquedos.Repository
+namespace Lojabrinquedo.Repository
 {
     public class ProdutoRepository
     {
