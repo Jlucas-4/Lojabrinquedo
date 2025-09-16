@@ -1,4 +1,5 @@
 ﻿using Lojabrinquedo.Models;
+using Lojabrinquedo.Repositorio;
 
 namespace Lojabrinquedo.Repositorio
 {
